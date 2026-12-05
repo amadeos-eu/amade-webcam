@@ -34,7 +34,7 @@ public final class AmadeWebcamApplication {
         }
         boolean testPicture = testPicture(args);
         Optional<Path> still = stillPicture(args);
-        AmadeApplication.launch(APP, injector -> {
+        AmadeApplication.launchSingle(APP, args, injector -> {
             MainWindow window = injector.getInstance(MainWindow.class);
             MainPresenter presenter = injector.getInstance(MainPresenter.class);
             window.bind(presenter);
